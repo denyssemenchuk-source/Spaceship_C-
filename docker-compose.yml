@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: spaceships-postgres
+    environment:
+      POSTGRES_DB: spaceships-db
+      POSTGRES_USER: postgres
+      # local development default only - not a real secret
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - spaceships-data:/var/lib/postgresql/data
+
+volumes:
+  spaceships-data:
