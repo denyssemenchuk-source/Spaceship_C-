@@ -1,0 +1,39 @@
+@Api_HostAddress = http://localhost:5177
+
+### Create a fleet
+POST {{Api_HostAddress}}/fleets
+Content-Type: application/json
+
+{ "name": "Alpha Fleet" }
+
+### Get a fleet
+GET {{Api_HostAddress}}/fleets/00000000-0000-0000-0000-000000000000
+
+### List spaceships (with fleets)
+GET {{Api_HostAddress}}/spaceships
+
+### Create a spaceship (replace the fleet id)
+POST {{Api_HostAddress}}/spaceships
+Content-Type: application/json
+
+{
+  "title": "NCC-1701",
+  "description": "Flagship explorer",
+  "fleetIds": ["00000000-0000-0000-0000-000000000000"],
+  "attributes": { "maxSpeedKmh": 300000, "crewCapacity": 430, "fuelType": "Dilithium", "manufacturer": "Utopia Planitia" }
+}
+
+### Update a spaceship
+PUT {{Api_HostAddress}}/spaceships
+Content-Type: application/json
+
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "title": "NCC-1701-A",
+  "description": "Refit flagship explorer",
+  "fleetIds": ["00000000-0000-0000-0000-000000000000"],
+  "attributes": null
+}
+
+### Delete a spaceship
+DELETE {{Api_HostAddress}}/spaceships/00000000-0000-0000-0000-000000000000
